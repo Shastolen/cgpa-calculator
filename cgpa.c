@@ -34,6 +34,11 @@ int ask(const char *prompt, char *out, int size)
         out[0] = '\0';
         return 0;
     }
+    if (strchr(out, '\n') == NULL) {
+        int ch;    /* line was too long, throw away the rest of it */
+        while ((ch = getchar()) != '\n' && ch != EOF)
+            ;
+    }
     out[strcspn(out, "\r\n")] = '\0';
     return out[0] != '\0';
 }
